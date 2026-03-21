@@ -1,0 +1,70 @@
+<style>
+  /* კონტეინერი, რომელიც ეკრანის დიდ ნაწილს დაიკავებს */
+  #video-wrapper {
+    width: 100%;
+    min-height: 70vh; /* ეკრანის სიმაღლის 70% */
+    background-color: #000; /* შავი ფონი */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+    box-sizing: border-box; /* რომ პედინგმა ზომა არ გაზარდოს */
+  }
+
+  /* ღილაკი, რომელიც ტელეფონზეც ადვილი დასაჭერია */
+  #play-btn {
+    padding: 15px 30px;
+    font-size: 18px;
+    background-color: #e50914; /* წითელი (Netflix-ის სტილი) */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: sans-serif;
+    transition: 0.3s;
+  }
+
+  #play-btn:hover {
+    background-color: #b20710;
+  }
+
+  /* ვიდეოს პარამეტრები ტელეფონისთვის და PC-სთვის */
+  #main-video {
+    display: none; /* თავიდან დამალულია */
+    width: 100%;   /* ტელეფონზე დაიკავებს მთელ სიგანეს */
+    max-width: 1000px; /* დიდ ეკრანზე არ გაცდება 1000 პიქსელს */
+    height: auto;  /* სიმაღლე ავტომატურად დარეგულირდება */
+    box-shadow: 0px 0px 20px rgba(255,255,255,0.1); /* მსუბუქი ეფექტი */
+  }
+</style>
+
+<div id="video-wrapper">
+    
+    <div id="intro-content" style="text-align:center;">
+        <h2 style="color:white; font-family:sans-serif; margin-bottom:20px;">ნახე ვიდეო</h2>
+        <button id="play-btn" onclick="startVideo()">ვიდეოს ჩართვა</button>
+    </div>
+
+    <video id="main-video" controls playsinline>
+        <source src="video.mp4" type="video/mp4">
+        თქვენი ბრაუზერი არ უჭერს მხარს ვიდეოს.
+    </video>
+
+</div>
+
+<script>
+function startVideo() {
+    var v = document.getElementById("main-video");
+    var intro = document.getElementById("intro-content");
+
+    // ვმალავთ ტექსტს და ღილაკს
+    intro.style.display = "none";
+    
+    // ვაჩენთ ვიდეოს
+    v.style.display = "block";
+    
+    // ვრთავთ ვიდეოს
+    v.play();
+}
+</script>
